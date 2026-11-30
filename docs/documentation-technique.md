@@ -120,15 +120,25 @@ Il montre, étape par étape, ce qui se passe entre le client, le site, la base 
 - **Heroku** pour héberger le site ;
 - **JawsDB**, une base MySQL fournie par Heroku ;
 - **MongoDB Atlas** (version gratuite) pour les statistiques ;
-- une **adresse Gmail dédiée** pour envoyer les vrais e-mails.
+- une **adresse Gmail dédiée** pour envoyer les vrais e-mails ;
+- **GitHub Actions** pour vérifier le code automatiquement.
 
 ### Les étapes
 1. Créer l'application sur Heroku et ajouter JawsDB.
 2. Importer `schema.sql` puis `data.sql` dans JawsDB.
 3. Rentrer les mots de passe et adresses dans **Settings → Config Vars** de Heroku (comme le `.env`).
-4. Relier Heroku à mon dépôt GitHub, puis cliquer sur **Deploy Branch** (branche `main`).
+4. Relier Heroku à mon dépôt GitHub et activer **Automatic deploys** sur la branche `main`, avec l'option **Wait for GitHub checks to pass before deploy**.
 
-À chaque nouvelle fonctionnalité, je refais seulement : pull request `develop` → `main`, puis **Deploy Branch**.
+### La vérification automatique (CI)
+Le fichier `.github/workflows/ci.yml` se lance à chaque push et à chaque pull request sur `main` ou `develop`. GitHub prépare une machine Ubuntu, installe PHP 8.2 avec l'extension MongoDB, installe les dépendances avec Composer, puis vérifie la syntaxe de tous mes fichiers PHP avec `php -l`. Si un seul fichier contient une erreur, la vérification passe au rouge.
+
+### Le déploiement automatique (CD)
+À chaque nouvelle fonctionnalité :
+1. je travaille sur une branche `feature/…`, puis je fais une pull request vers `develop` : la CI vérifie le code ;
+2. je fais une pull request `develop` vers `main` ;
+3. si la CI est verte sur `main`, Heroku construit et met en ligne la nouvelle version tout seul, sans aucun clic.
+
+Si la CI est rouge, Heroku ne déploie pas : une erreur ne peut donc pas arriver sur le site en ligne.
 
 ### Les problèmes que j'ai rencontrés
 - **Les fichiers ajoutés sur Heroku disparaissent** quand le serveur redémarre. Pour les photos des menus, l'employé les choisit donc parmi celles déjà présentes dans le projet, au lieu d'en envoyer de nouvelles. Plus tard, on pourrait les stocker sur un service externe (comme Amazon S3).
@@ -141,4 +151,4 @@ Il montre, étape par étape, ce qui se passe entre le client, le site, la base 
 
 - Envoyer ses propres photos de menus (avec un stockage externe).
 - Le paiement en ligne.
-- Des tests automatiques du code.
+- Des tests unitaires (avec PHPUnit), lancés automatiquement par la CI en plus de la vérification de syntaxe.
