@@ -32,10 +32,14 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 Dotenv\Dotenv::createImmutable(dirname(__DIR__))->safeLoad();
 $_ENV += getenv();
 
-// Session sécurisée : cookie inaccessible au JavaScript, protégé contre le CSRF de base
+// HTTPS direct, ou HTTPS derrière le routeur d'Heroku
+$https = ($_SERVER['HTTPS'] ?? '') === 'on'
+    || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+
 session_start([
     'cookie_httponly' => true,
     'cookie_samesite' => 'Lax',
+    'cookie_secure' => $https,
     'use_strict_mode' => true,
 ]);
 
