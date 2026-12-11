@@ -69,7 +69,7 @@
                                 <?php foreach ($parMenu as $ligne): ?>
                                     <tr>
                                         <td><?= e($ligne['menu']) ?></td>
-                                        <td class="text-end"><?= $ligne['commandes'] ?></td>
+                                        <td class="text-end"><?= (int) $ligne['commandes'] ?></td>
                                         <td class="text-end"><?= prix($ligne['chiffre_affaires']) ?> €</td>
                                     </tr>
                                 <?php endforeach; ?>
