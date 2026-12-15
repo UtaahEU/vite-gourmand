@@ -79,7 +79,7 @@ $stock = (int) $menu['quantite_restante'];
                     <a class="btn btn-brique w-100" href="/connexion?retour=<?= urlencode('/commande?menu=' . $id) ?>">
                         Commander ce menu
                     </a>
-                    <p class="petit allergenes mt-2">Connexion requise pour commander</p>
+                    <p class="petit mt-2">Connexion requise pour commander</p>
                 <?php endif; ?>
             </div>
         </div>
